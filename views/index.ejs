@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Show product</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/css/style.css">
   <link
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -12,6 +12,13 @@
 
 </head>
 <body>
+
+   <form action="/search" method="get" class="search">
+        <input type="text" name="q" placeholder="Search product" required>
+        <button>Search</button>
+    </form>
+
+
    <form action="/add-product" method="POST">
   <label for="name">Product Name:</label>
   <input type="text" id="name" name="name" required>
@@ -25,6 +32,10 @@
   <button type="submit">Add Product</button>
 
  <h2 class="product-title">Products</h2>
+    <% if (product.length === 0) { %>
+    <p class="not-found">No product found</p>
+<% } %>
+
 
 <ul class="product-list">
   <% product.forEach(p => { %>
@@ -41,6 +52,9 @@
 
     <a href="/delete/<%= p.id %>" class="delete-btn">
       <i class="fa-solid fa-delete-left"></i>
+    </a>
+    <a href="/edit/<%= p.id %>" class="edit-btn">
+        <i class="fa-solid fa-pen-to-square"></i>  
     </a>
     </li>
   <% }) %>

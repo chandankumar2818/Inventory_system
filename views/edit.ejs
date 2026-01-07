@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update product</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h2>Update product</h2>
+    <form action="/update/<%= product.id %>" method="post">
+        <label for="product name">product name</label>
+        <input type="text" name="name" value="<%= product.name %>" required>
+        <label for="Quantity">Quantity</label>
+        <input type="number" name="quantity" value="<%= product.quantity %>" required>
+        <label for="Price">Price</label>
+        <input type="number" name="price" value="<%= product.price %>" required>
+        <button>Submit</button>
+    </form>
+</body>
+</html>
